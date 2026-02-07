@@ -74,17 +74,20 @@ function animateCharts() {
   });
 }
 
-// Intersection Observer for chart animations
-const trendsSection = document.getElementById('trends');
-const observer = new IntersectionObserver((entries) => {
+// Intersection Observer for animations
+const sections = document.querySelectorAll('.trends, .games');
+const sectionObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
-      animateCharts();
-      observer.unobserve(entry.target);
+      entry.target.classList.add('visible');
+      if (entry.target.id === 'trends') {
+        animateCharts();
+      }
+      sectionObserver.unobserve(entry.target);
     }
   });
-}, { threshold: 0.3 });
+}, { threshold: 0.2 });
 
-if (trendsSection) {
-  observer.observe(trendsSection);
-}
+sections.forEach(section => {
+  sectionObserver.observe(section);
+});

@@ -56,3 +56,35 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
   });
 });
+
+// Chart animations
+function animateCharts() {
+  const chartBars = document.querySelectorAll('.chart-bar');
+  chartBars.forEach(bar => {
+    bar.style.opacity = '0';
+    bar.style.transform = 'translateX(-20px)';
+  });
+  
+  chartBars.forEach((bar, index) => {
+    setTimeout(() => {
+      bar.style.opacity = '1';
+      bar.style.transform = 'translateX(0)';
+      bar.style.transition = 'all 0.6s ease';
+    }, index * 200);
+  });
+}
+
+// Intersection Observer for chart animations
+const trendsSection = document.getElementById('trends');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCharts();
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+if (trendsSection) {
+  observer.observe(trendsSection);
+}
